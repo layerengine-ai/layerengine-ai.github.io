@@ -2028,39 +2028,337 @@
         </div>
       </div>
 
-      <!-- PROBLEM -->
-      <section class="le-problem-section le-section-pad">
+      <!-- TESTIMONIALS (replaces PROBLEM section) -->
+      <section class="le-testimonials-section le-section-pad" id="le-testimonials">
+        <style>
+          #le-wrapper .le-testimonials-section {
+            --brand-accent: #3b82f6;
+            --brand-primary: #2563eb;
+            --brand-success: #10b981;
+            --brand-stars: #fbbf24;
+            --brand-surface: var(--le-bg-soft2);
+            --brand-surface-1: var(--le-bg-soft3);
+            --brand-text-main: var(--le-text-1);
+            --brand-text-muted: var(--le-text-2);
+            --brand-border: rgba(var(--le-ink), 0.12);
+            --headlinefont: "Syne", "Segoe UI", sans-serif;
+            --contentfont: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--le-bg) !important;
+          }
+          #le-wrapper .le-testimonials-head { text-align: center; }
+          #le-wrapper .le-testimonials-head .le-section-sub { margin: 0 auto; }
+          #le-wrapper .le-testimonials-block + .le-testimonials-block { margin-top: 6rem; }
+
+          /* ---------- Client stories ---------- */
+          .client-stories-wrap{width:100%;max-width:100%;overflow:hidden;box-sizing:border-box;contain:content;padding:16px 10px 22px;margin-top:2rem;}
+          .client-stories-wrap *{box-sizing:border-box;}
+          .client-stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+          .client-stories-card{position:relative;display:flex;flex-direction:column;height:100%;padding:32px;border-radius:16px;border:1px solid var(--brand-border);background:var(--brand-surface);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+          .client-stories-card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,0.35),0 0 26px rgba(37,99,235,0.22);border-color:rgba(59,130,246,0.45);}
+          .client-stories-card--featured{--brand-text-main:#fff;--brand-text-muted:#dbe4f5;background:linear-gradient(160deg,#1D4ED8 0%,#0f1d40 100%);border-color:rgba(255,255,255,0.18);}
+          .client-stories-card--featured:hover{border-color:rgba(255,255,255,0.36);box-shadow:0 18px 44px rgba(0,0,0,0.5),0 0 30px rgba(37,99,235,0.3);}
+          .client-stories-mark{font-family:var(--headlinefont);font-size:92px;line-height:0.6;font-weight:800;color:rgba(255,255,255,0.24);margin:0 0 14px;user-select:none;}
+          .client-stories-stars{color:var(--brand-stars);font-size:16px;letter-spacing:3px;margin-bottom:16px;}
+          .client-stories-label{font-family:var(--contentfont);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var(--brand-accent);margin-bottom:16px;}
+          .client-stories-quote{flex:1 1 auto;font-family:var(--contentfont);font-size:17px;line-height:1.65;color:var(--brand-text-muted) !important;margin:0 0 26px;}
+          .client-stories-card--featured .client-stories-quote{font-size:21px;line-height:1.5;font-weight:500;color:#fff !important;}
+          .client-stories-person{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--brand-border);}
+          .client-stories-card--featured .client-stories-person{border-top-color:rgba(255,255,255,0.18);}
+          .client-stories-avatar{display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:rgba(59,130,246,0.2);border:1px solid var(--brand-border);font-family:var(--headlinefont);font-size:15px;font-weight:800;letter-spacing:0.04em;color:var(--brand-text-main);}
+          .client-stories-card--featured .client-stories-avatar{background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.2);}
+          .client-stories-name{font-family:var(--contentfont);font-size:15px;font-weight:600;color:var(--brand-text-main) !important;margin:0;}
+          .client-stories-role{font-family:var(--contentfont);font-size:13px;line-height:1.45;color:var(--brand-text-muted) !important;margin:4px 0 0;}
+          @media (max-width:1024px){.client-stories-grid{grid-template-columns:1fr;gap:20px;}.client-stories-mark{font-size:76px;}.client-stories-card{padding:28px;}}
+          @media (max-width:768px){.client-stories-wrap{padding:10px 2px 14px;}.client-stories-card{padding:24px;}.client-stories-card:hover{transform:none;}.client-stories-quote{font-size:16px;line-height:1.6;}.client-stories-card--featured .client-stories-quote{font-size:18px;line-height:1.5;}.client-stories-mark{font-size:66px;margin-bottom:10px;}.client-stories-stars{letter-spacing:2px;font-size:15px;}}
+
+          /* ---------- Real examples ---------- */
+          .real-examples-wrap{width:100%;max-width:100%;overflow:hidden;box-sizing:border-box;font-family:var(--contentfont);margin-top:2.5rem;}
+          .real-examples-wrap *{box-sizing:border-box;}
+          .real-examples-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 44px;}
+          .real-examples-tab{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:16px;border:1px solid var(--brand-border);background:rgba(var(--le-ink),0.03);color:var(--brand-text-muted);font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;}
+          .real-examples-tab:hover{color:var(--brand-text-main);border-color:rgba(59,130,246,0.45);background:rgba(59,130,246,0.08);}
+          .real-examples-tab.is-active{background:var(--brand-primary);border-color:var(--brand-primary);color:#fff;box-shadow:0 8px 28px rgba(37,99,235,0.35);}
+          .real-examples-count{font-size:12px;line-height:1;padding:4px 8px;border-radius:999px;background:rgba(var(--le-ink),0.10);color:var(--brand-text-muted);font-weight:700;}
+          .real-examples-tab.is-active .real-examples-count{background:rgba(255,255,255,0.22);color:#fff;}
+          .real-examples-panel{display:none;}
+          .real-examples-panel.is-active{display:block;}
+          .real-examples-card{display:grid;grid-template-columns:minmax(0,40%) minmax(0,60%);background:var(--brand-surface);border:1px solid var(--brand-border);border-radius:16px;overflow:hidden;margin:0 0 24px;opacity:0;}
+          .real-examples-panel.is-active .real-examples-card{animation:re-fade .55s cubic-bezier(.22,.61,.36,1) forwards;}
+          .real-examples-panel.is-active .real-examples-card:nth-child(2){animation-delay:.09s;}
+          .real-examples-panel.is-active .real-examples-card:nth-child(3){animation-delay:.18s;}
+          @keyframes re-fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+          .real-examples-text{order:1;padding:40px 36px;display:flex;flex-direction:column;align-items:flex-start;}
+          .real-examples-eyebrow{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand-accent);margin-bottom:16px;}
+          .real-examples-index{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(59,130,246,0.14);color:var(--brand-accent);letter-spacing:.04em;}
+          .real-examples-h3{font-family:var(--headlinefont) !important;font-weight:800;font-size:30px;line-height:1.16;letter-spacing:-0.02em;color:var(--brand-text-main) !important;margin:0 0 14px;}
+          .real-examples-p{font-size:15.5px;line-height:1.65;color:var(--brand-text-muted) !important;margin:0 0 20px;}
+          .real-examples-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);color:var(--brand-success);font-size:12.5px;font-weight:600;margin-bottom:20px;}
+          .real-examples-dot{width:6px;height:6px;border-radius:50%;background:var(--brand-success);box-shadow:0 0 8px rgba(16,185,129,.85);}
+          .real-examples-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:24px;}
+          .real-examples-chip{font-size:11.5px;font-weight:500;color:var(--brand-text-muted);background:rgba(var(--le-ink),0.04);border:1px solid rgba(var(--le-ink),0.08);padding:5px 10px;border-radius:8px;white-space:nowrap;}
+          .real-examples-arrow{color:rgba(var(--le-ink),0.3);font-size:12px;line-height:1;}
+          .real-examples-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;font-weight:600;color:var(--brand-accent) !important;text-decoration:none;border-bottom:1px solid rgba(59,130,246,0.35);padding-bottom:2px;cursor:pointer;transition:color .2s ease,border-color .2s ease;}
+          .real-examples-link:hover{color:#60A5FA !important;border-color:#60A5FA;}
+          .real-examples-shot{order:2;position:relative;padding:26px;background:radial-gradient(circle at 82% 0%, rgba(37,99,235,0.16) 0%, transparent 62%), var(--brand-surface-1);display:flex;align-items:center;justify-content:center;}
+          .real-examples-frame{position:relative;width:100%;max-width:520px;background:#fff;border-radius:12px;padding:8px;cursor:zoom-in;box-shadow:0 18px 50px rgba(0,0,0,0.35);transition:transform .3s ease,box-shadow .3s ease;}
+          .real-examples-frame:hover{transform:translateY(-3px);box-shadow:0 26px 64px rgba(0,0,0,0.5);}
+          .real-examples-frame.is-tall{max-width:380px;}
+          .real-examples-frame img{display:block;width:100%;height:auto;border-radius:6px;}
+          .real-examples-zoom{position:absolute;right:16px;bottom:16px;width:38px;height:38px;border-radius:50%;background:rgba(13,17,23,0.82);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.9);transition:opacity .25s ease,transform .25s ease;}
+          .real-examples-frame:hover .real-examples-zoom{opacity:1;transform:scale(1);}
+          .real-examples-zoom svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+          .real-examples-disclaimer{display:flex;align-items:flex-start;gap:12px;max-width:860px;margin:36px auto 0;font-size:13px;line-height:1.65;color:var(--brand-text-muted);opacity:.9;}
+          .real-examples-disclaimer svg{flex:0 0 auto;width:18px;height:18px;stroke:#9CA3AF;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;}
+          .real-examples-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(5,7,11,0.88);backdrop-filter:blur(6px);}
+          .real-examples-lightbox.is-open{display:flex;}
+          .real-examples-lightbox img{max-width:min(1040px,94vw);max-height:84vh;width:auto;height:auto;border-radius:12px;border:8px solid #fff;background:#fff;box-shadow:0 30px 90px rgba(0,0,0,0.6);}
+          .real-examples-lightbox-close{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease;}
+          .real-examples-lightbox-close:hover{background:rgba(255,255,255,0.18);}
+          @media (max-width:1024px){.real-examples-h3{font-size:26px;}.real-examples-text{padding:32px 28px;}.real-examples-shot{padding:22px;}}
+          @media (max-width:860px){.real-examples-card{grid-template-columns:1fr;}.real-examples-frame{max-width:100%;}.real-examples-link{margin-top:8px;}}
+          @media (max-width:600px){.real-examples-tabs{gap:8px;margin-bottom:28px;}.real-examples-tab{padding:11px 16px;font-size:13.5px;border-radius:12px;}.real-examples-h3{font-size:22px;}.real-examples-p{font-size:14.5px;}.real-examples-text{padding:26px 20px;}.real-examples-shot{padding:16px;}.real-examples-chip{font-size:10.5px;padding:4px 8px;}.real-examples-eyebrow{font-size:10.5px;letter-spacing:.12em;}.real-examples-disclaimer{font-size:12.5px;margin-top:26px;}.real-examples-lightbox{padding:14px;}}
+        </style>
+
         <div class="le-container">
-          <div class="le-section-eyebrow">The Problem</div>
-          <h2 class="le-section-h2">Every growth leader<br />knows this feeling.</h2>
-          <div class="le-problem-grid">
-            <div class="le-problem-item">
-              <p class="le-problem-text">
-                You invested in coaching, training, and recruiting tools — but growth still depends
-                on manual effort and a few people carrying the follow-up.
-              </p>
-              <div class="le-problem-source">Recruiting is a system problem.</div>
+          <!-- CLIENT STORIES -->
+          <div class="le-testimonials-block le-testimonials-head">
+            <div class="le-section-eyebrow">Client Stories</div>
+            <h2 class="le-section-h2">
+              Don't just take our word for it.<br />
+              <span>Hear it from the people we work with.</span>
+            </h2>
+
+            <div class="client-stories-wrap" style="text-align: left">
+              <div class="client-stories-grid">
+                <article class="client-stories-card client-stories-card--featured">
+                  <div class="client-stories-mark" aria-hidden="true">“</div>
+                  <p class="client-stories-quote">“We had to tell them to turn it off temporarily because it worked too well. We had so many appointments come in. Consistent results”</p>
+                  <div class="client-stories-person">
+                    <div class="client-stories-avatar" aria-hidden="true">BH</div>
+                    <div>
+                      <p class="client-stories-name">Bob Hotter</p>
+                      <p class="client-stories-role">Owner of multiple offices</p>
+                    </div>
+                  </div>
+                </article>
+                <article class="client-stories-card">
+                  <div class="client-stories-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                  <div class="client-stories-label">Client Review</div>
+                  <p class="client-stories-quote">“What really sets them apart is their hands-on involvement, transparency, attention to detail, and willingness to go above and beyond to ensure everything is operating at its best.”</p>
+                  <div class="client-stories-person">
+                    <div class="client-stories-avatar" aria-hidden="true">AC</div>
+                    <div>
+                      <p class="client-stories-name">Arlex Card</p>
+                      <p class="client-stories-role">Client</p>
+                    </div>
+                  </div>
+                </article>
+                <article class="client-stories-card">
+                  <div class="client-stories-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                  <div class="client-stories-label">Partner Perspective</div>
+                  <p class="client-stories-quote">“Layer Engine is exactly what we needed. Done for you marketing using AI has been a game changer! The customer service and ultra fast responsiveness from their team has been phenomenal. Every business needs to be utilizing Layer Engine. Highly recommend.”</p>
+                  <div class="client-stories-person">
+                    <div class="client-stories-avatar" aria-hidden="true">DP</div>
+                    <div>
+                      <p class="client-stories-name">David Perry</p>
+                      <p class="client-stories-role">Mortgage Broker / Real Estate Investor, LayerEngine Co-Founder</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
-            <div class="le-problem-item">
-              <p class="le-problem-text">
-                New producers arrive motivated, but lose momentum because onboarding,
-                accountability, and the next right action are not connected.
-              </p>
-              <div class="le-problem-source">Onboarding is a growth lever.</div>
-            </div>
-            <div class="le-problem-item">
-              <p class="le-problem-text">
-                You are paying for technology, but no one owns how it fits together — or has time to
-                fix it when it stops working.
-              </p>
-              <div class="le-problem-source">Disconnected tools create more work.</div>
-            </div>
-            <div class="le-problem-item">
-              <p class="le-problem-text">
-                Your team does not need another playbook. It needs a clear operating system, defined
-                ownership, and a practical path from lead to long-term retention.
-              </p>
-              <div class="le-problem-source">Clarity compounds.</div>
+          </div>
+
+          <!-- THE PROOF IS IN THE CONVERSATION -->
+          <div class="le-testimonials-block le-testimonials-head">
+            <div class="le-section-eyebrow">The Proof Is in the Conversation</div>
+            <h2 class="le-section-h2">
+              See what our clients see<br />
+              <span>after the first message.</span>
+            </h2>
+            <p class="le-section-sub">No recreated chats. No hypothetical wins. These are original snapshots from client campaigns.</p>
+
+            <div class="real-examples-wrap" style="text-align: left">
+              <div class="real-examples-tabs" role="tablist" aria-label="Client conversation categories">
+                <button type="button" class="real-examples-tab is-active" role="tab" aria-selected="true" data-tab="recruiting">Recruiting <span class="real-examples-count">2</span></button>
+                <button type="button" class="real-examples-tab" role="tab" aria-selected="false" data-tab="appointments">Appointments <span class="real-examples-count">3</span></button>
+                <button type="button" class="real-examples-tab" role="tab" aria-selected="false" data-tab="events">Events <span class="real-examples-count">2</span></button>
+              </div>
+              <div class="real-examples-panels">
+                <div class="real-examples-panel is-active" data-panel="recruiting" role="tabpanel">
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">01</span> Recruiting / Client example</div>
+                      <h3 class="real-examples-h3">A real conversation. A clear next step.</h3>
+                      <p class="real-examples-p">An agent replies to a recruiting outreach message. The AI offers three times the following week, the agent picks one, and an appointment record and confirmation are created.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Appointment record created</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Recruiting outreach</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Reply</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Times offered</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Confirmation</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame">
+                        <img src="images/testimonials/recruiting1-md.webp" srcset="images/testimonials/recruiting1-sm.webp 560w, images/testimonials/recruiting1-md.webp 989w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/recruiting1-md.webp" width="989" height="723" alt="Recruiting conversation screenshot: an agent replies yes, picks 11 AM from three offered times, and receives an appointment confirmation with office details" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">02</span> Recruiting / Client example</div>
+                      <h3 class="real-examples-h3">Interest doesn’t get lost in the follow-up.</h3>
+                      <p class="real-examples-p">An agent gets back to the message when they’re free. The AI offers openings for the next day, books the one they choose, and adds a booked opportunity to the pipeline.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Booked opportunity recorded</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Agent reply</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Times offered</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Appointment</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Pipeline update</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame">
+                        <img src="images/testimonials/recruiting2-md.webp" srcset="images/testimonials/recruiting2-sm.webp 560w, images/testimonials/recruiting2-md.webp 793w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/recruiting2-md.webp" width="793" height="711" alt="Recruiting conversation screenshot: an agent replies after being away from their desk, chooses 10 AM, and a booked opportunity is created in the campaign pipeline" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="real-examples-panel" data-panel="appointments" role="tabpanel">
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">01</span> Appointments / Client example</div>
+                      <h3 class="real-examples-h3">From “I’m interested” to a booked conversation.</h3>
+                      <p class="real-examples-p">A prospect says they’re interested. The AI offers three times, books the one they pick, sends a confirmation email, and adds the booked opportunity to the pipeline.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Booked opportunity recorded</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Interested reply</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Times offered</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Booking</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Confirmation</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame">
+                        <img src="images/testimonials/appointments1-md.webp" srcset="images/testimonials/appointments1-sm.webp 560w, images/testimonials/appointments1-md.webp 1000w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/appointments1-full.webp" width="1000" height="566" alt="Appointment conversation screenshot: a prospect says they are interested, picks Friday at 1:30, and a confirmation and booked opportunity follow" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">02</span> Appointments / Client example</div>
+                      <h3 class="real-examples-h3">Availability in plain English, turned into a booking.</h3>
+                      <p class="real-examples-p">A contact replies with free-text availability. The AI books the matching slot, sends the office address and a preparation reminder, and records the booked opportunity.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Appointment record created</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Free-text reply</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Appointment record</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Confirmation</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Pipeline update</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame">
+                        <img src="images/testimonials/appointments2-md.webp" srcset="images/testimonials/appointments2-sm.webp 560w, images/testimonials/appointments2-md.webp 1000w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/appointments2-full.webp" width="1000" height="426" alt="Appointment conversation screenshot: a contact shares their availability, an appointment is created, and the AI sends the office address and a reminder" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">03</span> Appointments / Client example</div>
+                      <h3 class="real-examples-h3">The booking is the beginning, not the end.</h3>
+                      <p class="real-examples-p">Once a time is chosen, the AI confirms the meeting and follows up with the office location and a preparation reminder so the contact knows what comes next.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Booking confirmed</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Times offered</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Selected time</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Location</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Preparation reminder</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame">
+                        <img src="images/testimonials/appointments3-md.webp" srcset="images/testimonials/appointments3-sm.webp 560w, images/testimonials/appointments3-md.webp 1000w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/appointments3-full.webp" width="1000" height="514" alt="Appointment conversation screenshot: a contact picks 1 PM from the open times, then receives a confirmation and a reminder of what to bring" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="real-examples-panel" data-panel="events" role="tabpanel">
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">01</span> Events / Client example</div>
+                      <h3 class="real-examples-h3">Turn an event invitation into a real next step.</h3>
+                      <p class="real-examples-p">A contact says yes to a free business planning workshop. The AI records the registration in the event pipeline, confirms the date, and the event details go out by email.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Event registration recorded</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Event invitation</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Yes</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Registration</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Event details</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame">
+                        <img src="images/testimonials/events1-md.webp" srcset="images/testimonials/events1-sm.webp 560w, images/testimonials/events1-md.webp 992w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/events1-md.webp" width="992" height="660" alt="Event conversation screenshot: a contact says they would love to attend a workshop, a registration is recorded, and event details are sent" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="real-examples-card">
+                    <div class="real-examples-text">
+                      <div class="real-examples-eyebrow"><span class="real-examples-index">02</span> Client / Client example</div>
+                      <h3 class="real-examples-h3">Even a “no need” can become a conversation.</h3>
+                      <p class="real-examples-p">A contact says they’re happy with what they have. The AI asks a curious follow-up, keeps the exchange going, and ends with a booked call and a pipeline record.</p>
+                      <span class="real-examples-badge"><span class="real-examples-dot"></span>Booked opportunity recorded</span>
+                      <div class="real-examples-chips"><span class="real-examples-chip">Objection</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Follow-up question</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Times offered</span><span class="real-examples-arrow">→</span><span class="real-examples-chip">Booked</span></div>
+                      <a href="#" class="real-examples-link" onclick="return false;">Read the original screenshot →</a>
+                    </div>
+                    <div class="real-examples-shot">
+                      <div class="real-examples-frame is-tall">
+                        <img src="images/testimonials/events2-md.webp" srcset="images/testimonials/events2-sm.webp 560w, images/testimonials/events2-md.webp 800w" sizes="(max-width: 860px) 90vw, 504px" data-full="images/testimonials/events2-md.webp" width="800" height="1023" alt="Conversation screenshot: a contact says they like what they have, the AI asks a follow-up, and the contact books a 2:30 PM call" loading="lazy" decoding="async" />
+                        <span class="real-examples-zoom"><svg viewBox="0 0 24 24"><path d="M11 4H4v7"></path><path d="M20 13v7h-7"></path><path d="M20 4l-7 7"></path><path d="M4 20l7-7"></path></svg></span>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="real-examples-disclaimer">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6l7-3z"></path><path d="M9.5 12.2l1.9 1.9 3.4-3.6"></path></svg>
+                <span>Selected individual examples, not conversion averages or guaranteed results. Screenshots show conversations and records, not proof of attendance, closings, or completed agent joins. Identifying details are redacted.</span>
+              </div>
+
+              <div class="real-examples-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged conversation screenshot">
+                <button type="button" class="real-examples-lightbox-close" aria-label="Close">×</button>
+                <img src="" alt="Enlarged conversation screenshot" />
+              </div>
+
+              <script>
+                (function () {
+                  var script = document.currentScript;
+                  var root = script ? script.closest(".real-examples-wrap") : document.querySelector(".real-examples-wrap");
+                  if (!root) return;
+                  var tabs = root.querySelectorAll(".real-examples-tab");
+                  var panels = root.querySelectorAll(".real-examples-panel");
+                  Array.prototype.forEach.call(tabs, function (tab) {
+                    tab.addEventListener("click", function () {
+                      var key = tab.getAttribute("data-tab");
+                      Array.prototype.forEach.call(tabs, function (t) {
+                        var on = t === tab;
+                        t.classList.toggle("is-active", on);
+                        t.setAttribute("aria-selected", on ? "true" : "false");
+                      });
+                      Array.prototype.forEach.call(panels, function (p) {
+                        p.classList.toggle("is-active", p.getAttribute("data-panel") === key);
+                      });
+                    });
+                  });
+                  var lb = root.querySelector(".real-examples-lightbox");
+                  var lbImg = lb ? lb.querySelector("img") : null;
+                  function openLightbox(imgEl) {
+                    if (!lb || !lbImg || !imgEl) return;
+                    lbImg.src = imgEl.getAttribute("data-full") || imgEl.getAttribute("src");
+                    lbImg.alt = imgEl.getAttribute("alt") || "Enlarged conversation screenshot";
+                    lb.classList.add("is-open");
+                  }
+                  function closeLightbox() { if (lb) lb.classList.remove("is-open"); }
+                  Array.prototype.forEach.call(root.querySelectorAll(".real-examples-card"), function (card) {
+                    var frame = card.querySelector(".real-examples-frame");
+                    var img = card.querySelector(".real-examples-frame img");
+                    var link = card.querySelector(".real-examples-link");
+                    if (frame) frame.addEventListener("click", function () { openLightbox(img); });
+                    if (link) link.addEventListener("click", function (e) { e.preventDefault(); openLightbox(img); });
+                  });
+                  if (lb) {
+                    lb.addEventListener("click", function (e) {
+                      if (e.target === lb || (e.target.closest && e.target.closest(".real-examples-lightbox-close"))) closeLightbox();
+                    });
+                    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+                  }
+                })();
+              </script>
             </div>
           </div>
         </div>
