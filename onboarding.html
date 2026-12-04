@@ -1413,64 +1413,15 @@
         });
       });
 
-      // ── WEBHOOK URLS (add or remove lines here) ──
-      const LE_WEBHOOK_URLS = [
-        "https://services.leadconnectorhq.com/hooks/s45yFpjz4mgv661CXD8n/webhook-trigger/4aeccc66-3017-4f83-9eb8-26084a6610cf",
-        "https://services.leadconnectorhq.com/hooks/s45yFpjz4mgv661CXD8n/webhook-trigger/6ae23ab0-1815-4d74-b945-d260a26db2a3",
-        "https://services.leadconnectorhq.com/hooks/s45yFpjz4mgv661CXD8n/webhook-trigger/TvnGvZdSQ8jarKvEk6ek",
-      ];
+      // ── PASTE YOUR TWO WEBHOOK URLS HERE ──
+      const LE_WEBHOOK_URL_1 =
+        "https://services.leadconnectorhq.com/hooks/s45yFpjz4mgv661CXD8n/webhook-trigger/4aeccc66-3017-4f83-9eb8-26084a6610cf";
+      const LE_WEBHOOK_URL_2 =
+        "https://services.leadconnectorhq.com/hooks/s45yFpjz4mgv661CXD8n/webhook-trigger/6ae23ab0-1815-4d74-b945-d260a26db2a3";
 
       function leCollectFormData() {
         const form = document.getElementById("leIntakeForm");
-
-        // Every field name in the form with an empty default, so the webhook
-        // payload always has the same set of keys (lets GHL map every field,
-        // even ones left blank or hidden by the role branching).
-        const data = {
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          brokerage: "",
-          hasEIN: "",
-          businessType: [],
-          industry: "",
-          ein: "",
-          legalBusinessName: "",
-          businessAddress: "",
-          businessWebsite: "",
-          role: "",
-          agentAffiliation: "",
-          agentNiche: "",
-          agentTransactions: "",
-          agentAvgSalePrice: "",
-          agentGoalHelp: "",
-          primaryCity: "",
-          state: "",
-          volume: "",
-          agentCount: "",
-          avgProduction: "",
-          idealAgent: "",
-          biggestOffer: "",
-          currentOffers: [],
-          recruitingProcess: "",
-          recruiterFor: "",
-          recruiterIndustries: "",
-          recruiterPlacements: "",
-          recruiterAvgFee: "",
-          recruiterIdealCandidate: "",
-          lenderType: "",
-          loanTypes: [],
-          lenderMonthlyVolume: "",
-          lenderLicensedStates: "",
-          lenderIdealReferralPartner: "",
-          fbProfile: "",
-          metaAdded: "",
-          ranAds: "",
-          recruitGoal90: "",
-          successDefinition: "",
-          notes: "",
-        };
+        const data = {};
 
         form.querySelectorAll("input, textarea, select").forEach((field) => {
           if (!field.name) return;
@@ -1492,8 +1443,9 @@
 
       async function leSubmitToWebhook() {
         const payload = leCollectFormData();
+        const urls = [LE_WEBHOOK_URL_1, LE_WEBHOOK_URL_2];
 
-        const requests = LE_WEBHOOK_URLS.map((url) =>
+        const requests = urls.map((url) =>
           fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1510,7 +1462,7 @@
             }),
         );
 
-        // Fires all requests at the same time; waits for all to settle
+        // Fires both requests at the same time; waits for both to settle
         await Promise.allSettled(requests);
       }
 
